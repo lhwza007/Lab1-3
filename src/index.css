@@ -1,0 +1,221 @@
+@import 'tailwindcss';
+@import 'swiper/css';
+
+/* Custom theme tokens matching the mockup palette */
+@theme {
+  --color-cream: #faf6f0;
+  --color-cream-dark: #f5efe6;
+  --color-brand-red: #c41e3a;
+  --color-brand-red-dark: #a01830;
+  --color-decoration: #e8c9a8;
+  --font-heading: 'Oswald', sans-serif;
+  --font-script: 'Pacifico', cursive;
+  --font-body: 'Inter', sans-serif;
+}
+
+/* Prevent horizontal scroll on the entire page */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  font-family: var(--font-body);
+}
+
+#root {
+  overflow-x: hidden;
+}
+
+/* Swiper: hide default scrollbar, keep smooth drag */
+.recipe-swiper {
+  overflow: hidden;
+  width: 100%;
+}
+
+.recipe-swiper .swiper-slide {
+  height: auto;
+}
+
+/* ========================================
+   Recipe Card — Premium hover effects
+   ======================================== */
+.recipe-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  cursor: pointer;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.08),
+    0 1px 4px rgba(0, 0, 0, 0.04);
+  transition:
+    box-shadow 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    filter 0.4s ease;
+  will-change: transform;
+}
+
+.recipe-card:hover {
+  box-shadow:
+    0 20px 50px rgba(196, 30, 58, 0.2),
+    0 8px 24px rgba(0, 0, 0, 0.12),
+    0 0 0 1px rgba(196, 30, 58, 0.15);
+}
+
+/* Image wrapper — rounded on all corners */
+.recipe-card__image-wrapper {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+/* Image with hover zoom */
+.recipe-card__image {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  will-change: transform;
+}
+
+.recipe-card:hover .recipe-card__image {
+  transform: scale(1.15);
+}
+
+/* Shimmer / shine sweep effect on hover */
+.recipe-card__shine {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg,
+      transparent 30%,
+      rgba(255, 255, 255, 0.4) 45%,
+      rgba(255, 255, 255, 0.6) 50%,
+      rgba(255, 255, 255, 0.4) 55%,
+      transparent 70%);
+  opacity: 0;
+  transform: translateX(-150%);
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 2;
+  border-radius: 16px;
+}
+
+.recipe-card:hover .recipe-card__shine {
+  opacity: 1;
+  transform: translateX(150%);
+  transition:
+    opacity 0.2s ease,
+    transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Gradient overlay for text */
+.recipe-card__overlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  background: linear-gradient(to top,
+      rgba(0, 0, 0, 0.85) 0%,
+      rgba(0, 0, 0, 0.5) 40%,
+      transparent 100%);
+  padding: 4rem 0.75rem 1rem;
+  z-index: 3;
+  border-radius: 0 0 16px 16px;
+  transition: padding-bottom 0.3s ease;
+}
+
+.recipe-card:hover .recipe-card__overlay {
+  padding-bottom: 1.5rem;
+}
+
+/* Title */
+.recipe-card__title {
+  font-family: var(--font-heading);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #fff;
+  margin: 0;
+  transition: transform 0.3s ease;
+}
+
+.recipe-card:hover .recipe-card__title {
+  transform: translateY(-2px);
+}
+
+@media (min-width: 640px) {
+  .recipe-card__title {
+    font-size: 1rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .recipe-card__title {
+    font-size: 1.125rem;
+  }
+}
+
+/* Meta info */
+.recipe-card__meta {
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.8);
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.recipe-card:hover .recipe-card__meta {
+  color: rgba(255, 255, 255, 1);
+  transform: translateY(-2px);
+}
+
+@media (min-width: 640px) {
+  .recipe-card__meta {
+    font-size: 0.875rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+/* Glow border ring */
+.recipe-card__glow {
+  position: absolute;
+  inset: -2px;
+  border-radius: 18px;
+  background: linear-gradient(135deg,
+      rgba(196, 30, 58, 0.6),
+      rgba(232, 201, 168, 0.6),
+      rgba(196, 30, 58, 0.6));
+  background-size: 200% 200%;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.recipe-card:hover .recipe-card__glow {
+  opacity: 1;
+  animation: glowRotate 2s linear infinite;
+}
+
+@keyframes glowRotate {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
